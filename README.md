@@ -1,28 +1,75 @@
-# Create T3 App
+<div align="center">
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+# 🎨 whiteboardApp
 
-## What's next? How do I make an app with this?
+**A real-time multiplayer whiteboard. Create a board, share the link, draw together.**
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+[![Live demo](https://img.shields.io/badge/▶_Live_demo-whiteboard--app--rosy.vercel.app-2CB67D?style=for-the-badge)](https://whiteboard-app-rosy.vercel.app)
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+![Next.js](https://img.shields.io/badge/Next.js_14-000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![tldraw](https://img.shields.io/badge/tldraw-1d1d1d)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?logo=socketdotio&logoColor=white)
+![tRPC](https://img.shields.io/badge/tRPC-2596BE?logo=trpc&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
+![CockroachDB](https://img.shields.io/badge/CockroachDB-6933FF?logo=cockroachlabs&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+<!-- Add a screenshot or GIF here: drag an image into a GitHub issue, copy the link, paste it below -->
+<!-- ![demo](https://user-images.githubusercontent.com/.../demo.gif) -->
 
-## Learn More
+</div>
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+---
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+## ✨ Features
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+- 🖌️ **Infinite canvas** powered by [tldraw](https://tldraw.dev): shapes, arrows, text, freehand
+- ⚡ **Live collaboration**: every stroke syncs to everyone in the room over Socket.IO
+- 🔗 **Rooms by URL**: each board lives at `/<id>`, so sharing is just sending a link
+- 🔐 **Sign in** with Discord, Google or GitHub (NextAuth.js)
+- 💾 **Saved boards**: whiteboards and snapshots stored with Prisma + CockroachDB
+- 🗂️ **Dashboard** to create, join and delete your boards
 
-## How do I deploy this?
+## 🏗️ How it works
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+```
+ Browser A ─┐                        ┌─ Next.js app (Vercel)
+            ├─► Socket.IO server ◄───┤   • tRPC API: create / list / delete boards
+ Browser B ─┘   (socketIoServer/)    │   • NextAuth: Discord / Google / GitHub
+                broadcasts tldraw    └─► Prisma ─► CockroachDB
+                store changes per room
+```
+
+## 🚀 Run it locally
+
+```bash
+git clone https://github.com/pHYo1328/whiteboardApp.git
+cd whiteboardApp
+npm install
+cp .env.example .env      # fill in DATABASE_URL, NEXTAUTH_SECRET, OAuth keys, NEXT_PUBLIC_SOCKET_URL
+npm run db:push
+npm run dev               # http://localhost:3000
+```
+
+In a second terminal, start the sync server:
+
+```bash
+cd socketIoServer
+npm install
+npm run dev
+```
+
+## 📁 Project structure
+
+```
+src/app/            Next.js App Router pages + components (TLDrawComponent, dashboard)
+src/app/hook/       useStore: wires the tldraw store to Socket.IO
+src/server/         tRPC routers, NextAuth config, Prisma client
+socketIoServer/     standalone Express + Socket.IO relay
+prisma/             database schema
+```
+
+---
+
+<div align="center">Made by <a href="https://github.com/pHYo1328">pHYo</a> · ⭐ Star it if you like it!</div>
